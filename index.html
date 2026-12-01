@@ -13,7 +13,6 @@
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <!-- Local Logo Image -->
                 <img src="images/logo.png" alt="CCMC Logo" onerror="this.src='https://via.placeholder.com/50x50?text=Logo'">
                 <div>CCMC<br><span style="font-size: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 400;">Chittagong College<br>Math Club</span></div>
             </a>
@@ -62,7 +61,7 @@
         </section>
     </a>
 
-    <!-- Notice Board Section -->
+    <!-- Notice Board Section (Dynamic) -->
     <section class="notice-section">
         <div class="container">
             <div class="notice-board">
@@ -70,20 +69,14 @@
                     <h2>Notice Board</h2>
                     <a href="admin.html" class="btn" style="padding: 8px 15px; font-size: 0.8rem;"><i class="fas fa-lock"></i> Admin Login</a>
                 </div>
-                <ul class="notice-list">
+                <!-- This UL is targeted by the JavaScript below to load uploaded notices -->
+                <ul class="notice-list" id="dynamicNotices">
+                    <!-- Fallback content if no notices are uploaded yet -->
                     <li class="notice-item">
                         <div>
-                            <h4>Calculus Olympiad 2026 Registration</h4>
-                            <p>Registration for the upcoming olympiad is now open. Deadline: Nov 15, 2026.</p>
+                            <h4>Welcome to CCMC Notice Board</h4>
+                            <p>Log in as admin to post new notices.</p>
                         </div>
-                        <a href="#" class="notice-download">Download PDF</a>
-                    </li>
-                    <li class="notice-item">
-                        <div>
-                            <h4>Monthly Seminar: Topology</h4>
-                            <p>Join us for a guest lecture by Dr. Rahman on Nov 20th in Room 402.</p>
-                        </div>
-                        <a href="#" class="notice-download">View Image</a>
                     </li>
                 </ul>
             </div>
@@ -99,7 +92,6 @@
                     <div class="line"></div>
                     <span>Guidance. Support. Vision.</span>
                 </div>
-                <!-- Single Card as per screenshot -->
                 <div class="advisory-container">
                     <div class="advisory-card">
                         <img src="images/advisory/morshed-alam.jpg" alt="Prof. Mohammad Morshed Alam" onerror="this.src='https://i.pravatar.cc/150?img=11'">
@@ -125,63 +117,55 @@
                 <button class="carousel-btn btn-prev" id="prevBtn">❮</button>
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="execTrack">
-                        <!-- Member 1 -->
+                        <!-- Member Cards (Images linked to local folder) -->
                         <div class="exec-card">
                             <img src="images/exec/rusail.jpg" alt="Rusail Raaz" onerror="this.src='https://i.pravatar.cc/150?img=1'">
                             <h4>Rusail Raaz</h4>
                             <div class="role">Convener</div>
                             <div class="batch">Master's 2023-24</div>
                         </div>
-                        <!-- Member 2 -->
                         <div class="exec-card">
                             <img src="images/exec/kamrul.jpg" alt="Mohammad Kamrul Islam" onerror="this.src='https://i.pravatar.cc/150?img=3'">
                             <h4>Mohammad Kamrul Islam</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2020-21</div>
                         </div>
-                        <!-- Member 3 -->
                         <div class="exec-card">
                             <img src="images/exec/isteak.jpg" alt="Isteak Hasan Md Sakil" onerror="this.src='https://i.pravatar.cc/150?img=8'">
                             <h4>Isteak Hasan Md Sakil</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
-                        <!-- Member 4 -->
                         <div class="exec-card">
                             <img src="images/exec/abu.jpg" alt="Abu Darda Nafaw" onerror="this.src='https://i.pravatar.cc/150?img=14'">
                             <h4>Abu Darda Nafaw</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
-                        <!-- Member 5 -->
                         <div class="exec-card">
                             <img src="images/exec/jannatul.jpg" alt="Jannatul Farjana Mowa" onerror="this.src='https://i.pravatar.cc/150?img=5'">
                             <h4>Jannatul Farjana Mowa</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
-                        <!-- Member 6 -->
                         <div class="exec-card">
                             <img src="images/exec/joynal.jpg" alt="Joynal Kabir" onerror="this.src='https://i.pravatar.cc/150?img=4'">
                             <h4>Joynal Kabir</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2022-23</div>
                         </div>
-                        <!-- Member 7 -->
                         <div class="exec-card">
                             <img src="images/exec/nabid.jpg" alt="Nabid Uddin" onerror="this.src='https://i.pravatar.cc/150?img=10'">
                             <h4>Nabid Uddin</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2022-23</div>
                         </div>
-                        <!-- Member 8 (Mikdad from your previous screenshot) -->
                         <div class="exec-card">
                             <img src="images/exec/mikdad.jpg" alt="Md. Mikdad Chowdhury" onerror="this.src='https://i.pravatar.cc/150?img=12'">
                             <h4>Md. Mikdad Chowdhury</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2023-24</div>
                         </div>
-                         <!-- Member 9 -->
                          <div class="exec-card">
                             <img src="images/exec/nafisa.jpg" alt="Nafisa Rumman" onerror="this.src='https://i.pravatar.cc/150?img=9'">
                             <h4>Nafisa Rumman</h4>
@@ -223,6 +207,35 @@
         </div>
     </footer>
 
+    <!-- Scripts -->
     <script src="script.js"></script>
+    
+    <!-- INLINE SCRIPT FOR DYNAMIC NOTICES -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Retrieve notices from LocalStorage
+            const notices = JSON.parse(localStorage.getItem('ccmc_notices'));
+            const container = document.getElementById('dynamicNotices');
+            
+            if (notices && notices.length > 0) {
+                container.innerHTML = ''; // Clear the fallback HTML
+                // Loop through uploaded notices and create HTML elements
+                notices.forEach(notice => {
+                    const li = document.createElement('li');
+                    li.className = 'notice-item';
+                    li.innerHTML = `
+                        <div>
+                            <h4>${notice.title}</h4>
+                            <p>${notice.desc} <br><small style="color: #999;">${notice.date}</small></p>
+                        </div>
+                        <a href="#" class="notice-download" onclick="alert('Demo: File download would trigger here for ${notice.fileName}')">
+                            ${notice.fileName !== 'No file attached' ? 'Download File' : 'No File'}
+                        </a>
+                    `;
+                    container.appendChild(li);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
