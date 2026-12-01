@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Notice Upload</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container { max-width: 500px; margin: 80px auto; background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .admin-container h2 { text-align: center; margin-bottom: 30px; color: var(--primary-dark); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        .form-group input[type="file"] { border: none; padding: 0; }
+        .login-box { display: block; }
+        .upload-box { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-box">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter admin">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" style="width: 100%;" onclick="handleLogin()">Login</button>
+            <p style="text-align:center; margin-top:15px; font-size:0.8rem; color:#666;">(Use: admin / 1234)</p>
+        </div>
+
+        <!-- Upload Screen -->
+        <div id="uploadScreen" class="upload-box">
+            <h2>Upload Notice</h2>
+            <div class="form-group">
+                <label>Notice Title</label>
+                <input type="text" id="noticeTitle" placeholder="e.g. Math Olympiad 2026">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="noticeDesc" rows="3" placeholder="Short description..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Upload File (PDF/Image)</label>
+                <input type="file" id="noticeFile" accept=".pdf, image/*">
+            </div>
+            <button class="btn" style="width: 100%;" onclick="handleUpload()">Publish Notice</button>
+            <button class="btn" style="width: 100%; margin-top:10px; background: #666;" onclick="window.location.href='index.html'">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'admin' && pass === '1234') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('uploadScreen').style.display = 'block';
+            } else {
+                alert('Invalid Credentials! Use admin / 1234');
+            }
+        }
+
+        function handleUpload() {
+            const title = document.getElementById('noticeTitle').value;
+            const desc = document.getElementById('noticeDesc').value;
+            const file = document.getElementById('noticeFile').files[0];
+
+            if (!title || !desc) {
+                alert('Please fill in title and description.');
+                return;
+            }
+
+            // Mocking the upload process using LocalStorage
+            const notice = {
+                title: title,
+                desc: desc,
+                fileName: file ? file.name : "No file attached",
+                date: new Date().toLocaleDateString()
+            };
+
+            let notices = JSON.parse(localStorage.getItem('ccmc_notices')) || [];
+            notices.push(notice);
+            localStorage.setItem('ccmc_notices', JSON.stringify(notices));
+
+            alert('Notice published successfully! (Mocked via LocalStorage)');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
