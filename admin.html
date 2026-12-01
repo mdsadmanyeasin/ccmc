@@ -55,6 +55,7 @@
     </div>
 
     <script>
+        // Handle Mock Login
         function handleLogin() {
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
@@ -67,6 +68,7 @@
             }
         }
 
+        // Handle Notice Upload (Saving to Browser LocalStorage)
         function handleUpload() {
             const title = document.getElementById('noticeTitle').value;
             const desc = document.getElementById('noticeDesc').value;
@@ -77,7 +79,7 @@
                 return;
             }
 
-            // Mocking the upload process using LocalStorage
+            // Create notice object
             const notice = {
                 title: title,
                 desc: desc,
@@ -85,11 +87,14 @@
                 date: new Date().toLocaleDateString()
             };
 
+            // Fetch existing notices or create empty array
             let notices = JSON.parse(localStorage.getItem('ccmc_notices')) || [];
             notices.push(notice);
+            
+            // Save back to LocalStorage
             localStorage.setItem('ccmc_notices', JSON.stringify(notices));
 
-            alert('Notice published successfully! (Mocked via LocalStorage)');
+            alert('Notice published successfully! Redirecting to homepage to view.');
             window.location.href = 'index.html';
         }
     </script>
