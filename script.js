@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- Executive Carousel Logic ---
+    // --- Executive Carousel Logic (Homepage) ---
     const track = document.getElementById('execTrack');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.innerWidth <= 480) return 2;
             if (window.innerWidth <= 768) return 3;
             if (window.innerWidth <= 1024) return 4;
-            return 7; // Show 7 cards on large screens
+            return 7; 
         };
 
         let visibleCards = getVisibleCards();
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Auto-play functionality (Speed increased to 1500ms)
+        // Auto-play (Faster speed: 1500ms)
         let autoPlayInterval = setInterval(() => {
             if (currentIndex >= maxIndex) {
                 currentIndex = 0; 
@@ -85,5 +85,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         updateCarousel(); 
+    }
+
+    // --- Team Page Tabs Logic (team.html) ---
+    const tabBtns = document.querySelectorAll('.team-tab-btn');
+    const tabContents = document.querySelectorAll('.team-tab-content');
+
+    if (tabBtns.length > 0) {
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                // Show corresponding content
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
     }
 });
