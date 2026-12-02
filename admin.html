@@ -6,10 +6,10 @@
     <title>Admin - Notice Upload</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .admin-container { max-width: 500px; margin: 80px auto; background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .admin-container { max-width: 500px; margin: 80px auto; background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .admin-container h2 { text-align: center; margin-bottom: 30px; color: var(--primary-dark); }
         .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--primary-dark); }
         .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
         .form-group input[type="file"] { border: none; padding: 0; }
         .login-box { display: block; }
@@ -18,8 +18,17 @@
 </head>
 <body>
 
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="CCMC Logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                <span class="logo-text">CMC</span>
+            </a>
+            <div style="font-weight: 600; color: var(--text-gray);">Admin Portal</div>
+        </div>
+    </header>
+
     <div class="admin-container">
-        <!-- Login Screen -->
         <div id="loginScreen" class="login-box">
             <h2>Admin Login</h2>
             <div class="form-group">
@@ -31,10 +40,10 @@
                 <input type="password" id="password" placeholder="Enter password">
             </div>
             <button class="btn" style="width: 100%;" onclick="handleLogin()">Login</button>
-            <p style="text-align:center; margin-top:15px; font-size:0.8rem; color:#666;">(Use: admin / 1234)</p>
+            <p style="text-align:center; margin-top:15px; font-size:0.8rem; color:#666;">(Demo: admin / 1234)</p>
+            <a href="index.html" style="display:block; text-align:center; margin-top:20px; font-size:0.9rem; color:var(--text-gray);">← Back to Home</a>
         </div>
 
-        <!-- Upload Screen -->
         <div id="uploadScreen" class="upload-box">
             <h2>Upload Notice</h2>
             <div class="form-group">
@@ -55,11 +64,9 @@
     </div>
 
     <script>
-        // Handle Mock Login
         function handleLogin() {
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
-
             if (user === 'admin' && pass === '1234') {
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('uploadScreen').style.display = 'block';
@@ -68,7 +75,6 @@
             }
         }
 
-        // Handle Notice Upload (Saving to Browser LocalStorage)
         function handleUpload() {
             const title = document.getElementById('noticeTitle').value;
             const desc = document.getElementById('noticeDesc').value;
@@ -79,7 +85,6 @@
                 return;
             }
 
-            // Create notice object
             const notice = {
                 title: title,
                 desc: desc,
@@ -87,14 +92,11 @@
                 date: new Date().toLocaleDateString()
             };
 
-            // Fetch existing notices or create empty array
             let notices = JSON.parse(localStorage.getItem('ccmc_notices')) || [];
             notices.push(notice);
-            
-            // Save back to LocalStorage
             localStorage.setItem('ccmc_notices', JSON.stringify(notices));
 
-            alert('Notice published successfully! Redirecting to homepage to view.');
+            alert('Notice published successfully!');
             window.location.href = 'index.html';
         }
     </script>
