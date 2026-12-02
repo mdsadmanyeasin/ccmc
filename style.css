@@ -21,8 +21,8 @@ header { background-color: var(--primary-light); padding: 15px 0; border-bottom:
 .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
 .logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
 .logo img { height: 60px; width: auto; object-fit: contain; } 
-/* Changed to Inter sans-serif to make the C clear */
-.logo-text { font-family: 'Inter', sans-serif; font-size: 2.5rem; font-weight: 800; line-height: 1; color: var(--primary-dark); letter-spacing: 2px; }
+/* Adjusted size for CCMC */
+.logo-text { font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--primary-dark); letter-spacing: 2px; }
 
 .nav-links { display: flex; gap: 30px; list-style: none; font-size: 0.95rem; align-items: center; }
 .nav-links li a { transition: color 0.3s; font-weight: 500; }
@@ -170,17 +170,17 @@ header { background-color: var(--primary-light); padding: 15px 0; border-bottom:
 .team-member-card .session { font-size: 0.75rem; color: var(--text-gray); font-style: italic; }
 
 /* --- Footer --- */
-footer { background: #0b1120; /* Darker background for contrast */ color: var(--text-light); padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); margin-top: auto; }
+footer { background: var(--primary-dark); color: var(--text-light); padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); margin-top: auto; }
 .footer-content { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 20px;}
 
-/* Fixed Footer Logo */
-footer .logo { background: #fff; padding: 5px 15px; border-radius: 8px; }
-footer .logo img { filter: brightness(0); } /* Makes the logo black/dark so it shows on white background */
+/* Footer Logo - Removed white box and filters, pure original image */
+footer .logo { background: transparent; padding: 0; }
+footer .logo-text { color: white; } /* Make CCMC white in footer */
 
 .social-icons { display: flex; gap: 20px; }
 .social-icons a { font-size: 1.2rem; transition: color 0.3s; color: #fff; }
 .social-icons a:hover { color: var(--accent-gold); }
-.footer-right { text-align: right; font-size: 0.85rem; color: #ccc; } /* Lighter text */
+.footer-right { text-align: right; font-size: 0.85rem; color: #ccc; }
 
 /* --- Main Responsive Queries --- */
 @media (max-width: 1024px) {
@@ -205,29 +205,38 @@ footer .logo img { filter: brightness(0); } /* Makes the logo black/dark so it s
     .event-date { padding: 15px; min-width: 100%; flex-direction: row; gap: 15px; align-items: center; justify-content: center;}
     .event-date h2 { font-size: 2rem; margin-bottom: 0; }
     
-    .team-tabs { gap: 15px; }
-    .team-tab-btn { font-size: 0.75rem; padding: 10px 5px; }
+    /* FIX: Side by side Tabs on Mobile */
+    .team-tabs { gap: 10px; flex-wrap: nowrap; }
+    .team-tab-btn { font-size: 0.7rem; padding: 10px 5px; }
 
-    /* FIX 1: Reduce header size on mobile */
-    .section-header-dark { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .section-header-dark h2 { font-size: 1.8rem; }
-    .section-header-dark .line { display: none; } /* Hide decorative line on mobile */
+    /* FIX: Smaller Section Headers on Mobile */
+    .section-header-dark { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 20px;}
+    .section-header-dark h2 { font-size: 1.6rem; }
+    .section-header-dark .line { display: none; }
 
-    /* FIX 2: Specific Advisory Panel Layout for Mobile */
-    .advisory-card { width: calc(33.33% - 10px); } /* Default to 3 columns */
-    
-    /* 1st item (Chief Advisor) takes full width, centered */
-    .advisory-card:nth-child(1) { width: 60%; margin-bottom: 15px; }
-    
-    /* Last 2 items (Lecturers) will naturally center themselves on the next row */
+    /* FIX: Advisory Panel Mobile Layout (1 on top, 3, 3, 2 centered) */
+    #advisory-tab .team-page-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    #advisory-tab .team-member-card {
+        width: calc(33.33% - 15px); /* 3 per row */
+        min-width: 0; /* Override the 150px min-width */
+    }
+    #advisory-tab .team-member-card:nth-child(1) {
+        width: 65%; /* First card takes up its own row and centers */
+        margin-bottom: 10px;
+    }
+
+    /* FIX: Executive Committee Mobile Layout (2 per row) */
+    #executive-tab .team-member-card {
+        width: calc(50% - 15px); /* 2 per row */
+        min-width: 0;
+    }
 }
 
 @media (max-width: 480px) {
-    .exec-card { min-width: calc(50% - 20px); } 
-    
-    /* For very small screens, make the advisory cards slightly wider */
-    .advisory-card { width: calc(50% - 10px); }
-    .advisory-card:nth-child(1) { width: 80%; }
-    
-    .team-tab-btn { font-size: 0.7rem; letter-spacing: 0.5px; }
+    .team-tab-btn { font-size: 0.65rem; letter-spacing: 0.5px; }
+    .logo-text { font-size: 1.8rem; }
 }
