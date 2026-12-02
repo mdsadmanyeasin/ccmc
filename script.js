@@ -31,8 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
         let maxIndex = totalCards - visibleCards;
 
         const updateCarousel = () => {
-            const cardWidth = cards[0].offsetWidth + 20; // 20 is the gap
-            track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+            // Use getBoundingClientRect for precise width
+            const cardWidth = cards[0].getBoundingClientRect().width;
+            const gap = 20; // from CSS
+            const amountToMove = cardWidth + gap;
+            
+            track.style.transform = `translateX(-${currentIndex * amountToMove}px)`;
             
             prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1";
             prevBtn.style.cursor = currentIndex === 0 ? "default" : "pointer";
@@ -54,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Auto-play (Faster speed: 1500ms)
+        // Auto-play
         let autoPlayInterval = setInterval(() => {
             if (currentIndex >= maxIndex) {
                 currentIndex = 0; 
@@ -64,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCarousel();
         }, 1500); 
 
-        // Pause auto-play on hover
         track.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
         track.parentElement.addEventListener('mouseleave', () => {
             autoPlayInterval = setInterval(() => {
@@ -87,21 +90,17 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCarousel(); 
     }
 
-    // --- Team Page Tabs Logic (team.html) ---
+    // --- Team Page Tabs Logic ---
     const tabBtns = document.querySelectorAll('.team-tab-btn');
     const tabContents = document.querySelectorAll('.team-tab-content');
 
     if (tabBtns.length > 0) {
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active class from all buttons and contents
                 tabBtns.forEach(b => b.classList.remove('active'));
                 tabContents.forEach(c => c.classList.remove('active'));
 
-                // Add active class to clicked button
                 btn.classList.add('active');
-
-                // Show corresponding content
                 const targetId = btn.getAttribute('data-target');
                 document.getElementById(targetId).classList.add('active');
             });
