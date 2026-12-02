@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- Mobile Hamburger Menu Logic ---
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
     // --- Executive Carousel Logic ---
     const track = document.getElementById('execTrack');
     const prevBtn = document.getElementById('prevBtn');
@@ -9,29 +20,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const cards = track.querySelectorAll('.exec-card');
         const totalCards = cards.length;
         
-        // Determine how many cards are visible based on screen width
         const getVisibleCards = () => {
-            if (window.innerWidth <= 768) return 2;
-            if (window.innerWidth <= 1024) return 3;
-            return 4;
+            if (window.innerWidth <= 480) return 2;
+            if (window.innerWidth <= 768) return 3;
+            if (window.innerWidth <= 1024) return 4;
+            return 7; // Show 7 cards on large screens
         };
 
         let visibleCards = getVisibleCards();
         let maxIndex = totalCards - visibleCards;
 
-        // Update position
         const updateCarousel = () => {
             const cardWidth = cards[0].offsetWidth + 20; // 20 is the gap
             track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
             
-            // Disable/Enable buttons
             prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1";
             prevBtn.style.cursor = currentIndex === 0 ? "default" : "pointer";
             nextBtn.style.opacity = currentIndex >= maxIndex ? "0.5" : "1";
             nextBtn.style.cursor = currentIndex >= maxIndex ? "default" : "pointer";
         };
 
-        // Button clicks
         nextBtn.addEventListener('click', () => {
             if (currentIndex < maxIndex) {
                 currentIndex++;
@@ -46,15 +54,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Auto-play functionality
+        // Auto-play functionality (Speed increased to 1500ms)
         let autoPlayInterval = setInterval(() => {
             if (currentIndex >= maxIndex) {
-                currentIndex = 0; // Reset to start
+                currentIndex = 0; 
             } else {
                 currentIndex++;
             }
             updateCarousel();
-        }, 3000); // Changes every 3 seconds
+        }, 1500); 
 
         // Pause auto-play on hover
         track.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
@@ -66,10 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentIndex++;
                 }
                 updateCarousel();
-            }, 3000);
+            }, 1500);
         });
 
-        // Recalculate on window resize
         window.addEventListener('resize', () => {
             visibleCards = getVisibleCards();
             maxIndex = totalCards - visibleCards;
@@ -77,6 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCarousel();
         });
         
-        updateCarousel(); // Initial call
+        updateCarousel(); 
     }
 });
