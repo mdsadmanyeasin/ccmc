@@ -24,9 +24,7 @@
                 <li><a href="events.html">Events</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <div class="nav-right">
-                Department of Mathematics<br>Chittagong College
-            </div>
+            <div class="nav-right">Department of Mathematics<br>Chittagong College</div>
         </div>
     </header>
 
@@ -41,7 +39,7 @@
         </div>
     </section>
 
-    <!-- Clickable About Section -->
+    <!-- About Section -->
     <a href="about.html" style="text-decoration: none; color: inherit; display: block;">
         <section class="about-section">
             <div class="container about-grid">
@@ -61,7 +59,7 @@
         </section>
     </a>
 
-    <!-- Notice Board Section (Dynamic) -->
+    <!-- Notice Board Section -->
     <section class="notice-section">
         <div class="container">
             <div class="notice-board">
@@ -69,9 +67,7 @@
                     <h2>Notice Board</h2>
                     <a href="admin.html" class="btn" style="padding: 8px 15px; font-size: 0.8rem;"><i class="fas fa-lock"></i> Admin Login</a>
                 </div>
-                <!-- This UL is targeted by the JavaScript below to load uploaded notices -->
                 <ul class="notice-list" id="dynamicNotices">
-                    <!-- Fallback content if no notices are uploaded yet -->
                     <li class="notice-item">
                         <div>
                             <h4>Welcome to CCMC Notice Board</h4>
@@ -83,7 +79,7 @@
         </div>
     </section>
 
-    <!-- Clickable Advisory Panel Section -->
+    <!-- Advisory Panel Section (Updated with all 9 members) -->
     <a href="team.html#advisory" style="text-decoration: none; color: inherit; display: block;">
         <section class="advisory-section">
             <div class="container">
@@ -93,18 +89,75 @@
                     <span>Guidance. Support. Vision.</span>
                 </div>
                 <div class="advisory-container">
+                    <!-- 1 -->
                     <div class="advisory-card">
-                        <img src="images/advisory/morshed-alam.jpg" alt="Prof. Mohammad Morshed Alam" onerror="this.src='https://i.pravatar.cc/150?img=11'">
+                        <img src="images/advisory/morshed.jpg" alt="Morshed Alam" onerror="this.src='https://i.pravatar.cc/150?img=11'">
                         <h3>Professor Mohammad Morshed Alam</h3>
                         <div class="role">Chief Advisor</div>
                         <div class="desc">Professor & Head of the Department, Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 2 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/laila.jpg" alt="Laila Arjuman Banu" onerror="this.src='https://i.pravatar.cc/150?img=5'">
+                        <h3>Laila Arjuman Banu</h3>
+                        <div class="role">Associate Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 3 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/rahim.jpg" alt="Abdur Rahim" onerror="this.src='https://i.pravatar.cc/150?img=12'">
+                        <h3>Abdur Rahim</h3>
+                        <div class="role">Associate Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 4 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/jesmin.jpg" alt="Jesmin Akter" onerror="this.src='https://i.pravatar.cc/150?img=9'">
+                        <h3>Jesmin Akter</h3>
+                        <div class="role">Associate Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 5 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/faisal.jpg" alt="Faisal Mohammad Mainol Quader" onerror="this.src='https://i.pravatar.cc/150?img=13'">
+                        <h3>Faisal Mohammad Mainol Quader</h3>
+                        <div class="role">Assistant Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 6 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/rezaur.jpg" alt="Rezaur Rahman Azad" onerror="this.src='https://i.pravatar.cc/150?img=14'">
+                        <h3>Rezaur Rahman Azad</h3>
+                        <div class="role">Assistant Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 7 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/sarwar.jpg" alt="Md. Sarwar Imran" onerror="this.src='https://i.pravatar.cc/150?img=15'">
+                        <h3>Md. Sarwar Imran</h3>
+                        <div class="role">Assistant Professor</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 8 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/rahma.jpg" alt="Md. Rahmat Ullah" onerror="this.src='https://i.pravatar.cc/150?img=8'">
+                        <h3>Md. Rahmat Ullah</h3>
+                        <div class="role">Lecturer</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
+                    </div>
+                    <!-- 9 -->
+                    <div class="advisory-card">
+                        <img src="images/advisory/kamrul-h.jpg" alt="Mohammed Kamrul Hasan" onerror="this.src='https://i.pravatar.cc/150?img=4'">
+                        <h3>Mohammed Kamrul Hasan</h3>
+                        <div class="role">Lecturer</div>
+                        <div class="desc">Department of Mathematics, Chittagong College</div>
                     </div>
                 </div>
             </div>
         </section>
     </a>
 
-    <!-- Executive Committee (Carousel) -->
+    <!-- Executive Committee Carousel (Updated with 17 members) -->
     <section class="exec-section">
         <div class="container">
             <div class="section-header-dark">
@@ -117,57 +170,121 @@
                 <button class="carousel-btn btn-prev" id="prevBtn">❮</button>
                 <div class="carousel-track-container">
                     <div class="carousel-track" id="execTrack">
-                        <!-- Member Cards (Images linked to local folder) -->
+                        <!-- 1 -->
                         <div class="exec-card">
-                            <img src="images/exec/rusail.jpg" alt="Rusail Raaz" onerror="this.src='https://i.pravatar.cc/150?img=1'">
-                            <h4>Rusail Raaz</h4>
+                            <img src="images/exec/rusaif.jpg" alt="Rusaif Raaz" onerror="this.src='https://i.pravatar.cc/150?img=1'">
+                            <h4>Rusaif Raaz</h4>
                             <div class="role">Convener</div>
                             <div class="batch">Master's 2023-24</div>
                         </div>
+                        <!-- 2 -->
                         <div class="exec-card">
                             <img src="images/exec/kamrul.jpg" alt="Mohammad Kamrul Islam" onerror="this.src='https://i.pravatar.cc/150?img=3'">
                             <h4>Mohammad Kamrul Islam</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2020-21</div>
                         </div>
+                        <!-- 3 -->
                         <div class="exec-card">
                             <img src="images/exec/isteak.jpg" alt="Isteak Hasan Md Sakil" onerror="this.src='https://i.pravatar.cc/150?img=8'">
                             <h4>Isteak Hasan Md Sakil</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
+                        <!-- 4 -->
                         <div class="exec-card">
                             <img src="images/exec/abu.jpg" alt="Abu Darda Nafaw" onerror="this.src='https://i.pravatar.cc/150?img=14'">
                             <h4>Abu Darda Nafaw</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
+                        <!-- 5 -->
                         <div class="exec-card">
                             <img src="images/exec/jannatul.jpg" alt="Jannatul Farjana Mowa" onerror="this.src='https://i.pravatar.cc/150?img=5'">
                             <h4>Jannatul Farjana Mowa</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2021-22</div>
                         </div>
+                        <!-- 6 -->
                         <div class="exec-card">
                             <img src="images/exec/joynal.jpg" alt="Joynal Kabir" onerror="this.src='https://i.pravatar.cc/150?img=4'">
                             <h4>Joynal Kabir</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2022-23</div>
                         </div>
+                        <!-- 7 -->
                         <div class="exec-card">
                             <img src="images/exec/nabid.jpg" alt="Nabid Uddin" onerror="this.src='https://i.pravatar.cc/150?img=10'">
                             <h4>Nabid Uddin</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2022-23</div>
                         </div>
+                        <!-- 8 -->
+                        <div class="exec-card">
+                            <img src="images/exec/adil.jpg" alt="Adil Arefin" onerror="this.src='https://i.pravatar.cc/150?img=11'">
+                            <h4>Adil Arefin</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2022-23</div>
+                        </div>
+                        <!-- 9 -->
+                        <div class="exec-card">
+                            <img src="images/exec/sadia.jpg" alt="Sadia Yeasmin Tamanna" onerror="this.src='https://i.pravatar.cc/150?img=9'">
+                            <h4>Sadia Yeasmin Tamanna</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2022-23</div>
+                        </div>
+                        <!-- 10 -->
+                        <div class="exec-card">
+                            <img src="images/exec/israt.jpg" alt="Israt Jahan" onerror="this.src='https://i.pravatar.cc/150?img=16'">
+                            <h4>Israt Jahan</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2022-23</div>
+                        </div>
+                        <!-- 11 -->
                         <div class="exec-card">
                             <img src="images/exec/mikdad.jpg" alt="Md. Mikdad Chowdhury" onerror="this.src='https://i.pravatar.cc/150?img=12'">
                             <h4>Md. Mikdad Chowdhury</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2023-24</div>
                         </div>
-                         <div class="exec-card">
-                            <img src="images/exec/nafisa.jpg" alt="Nafisa Rumman" onerror="this.src='https://i.pravatar.cc/150?img=9'">
+                        <!-- 12 -->
+                        <div class="exec-card">
+                            <img src="images/exec/fahad.jpg" alt="Fahad Anjum" onerror="this.src='https://i.pravatar.cc/150?img=17'">
+                            <h4>Fahad Anjum</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2023-24</div>
+                        </div>
+                        <!-- 13 -->
+                        <div class="exec-card">
+                            <img src="images/exec/ali.jpg" alt="MD. ALI MUNNA" onerror="this.src='https://i.pravatar.cc/150?img=18'">
+                            <h4>MD. ALI MUNNA</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2023-24</div>
+                        </div>
+                        <!-- 14 -->
+                        <div class="exec-card">
+                            <img src="images/exec/dilnewas.jpg" alt="Dilnewas Samiya" onerror="this.src='https://i.pravatar.cc/150?img=19'">
+                            <h4>Dilnewas Samiya</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2023-24</div>
+                        </div>
+                        <!-- 15 -->
+                        <div class="exec-card">
+                            <img src="images/exec/shahriar.jpg" alt="Md Shahriar Sifat" onerror="this.src='https://i.pravatar.cc/150?img=20'">
+                            <h4>Md Shahriar Sifat</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2024-25</div>
+                        </div>
+                        <!-- 16 -->
+                        <div class="exec-card">
+                            <img src="images/exec/armanul.jpg" alt="S.M Armanul Islam" onerror="this.src='https://i.pravatar.cc/150?img=21'">
+                            <h4>S.M Armanul Islam</h4>
+                            <div class="role">Executive Member</div>
+                            <div class="batch">B.Sc. 2024-25</div>
+                        </div>
+                        <!-- 17 -->
+                        <div class="exec-card">
+                            <img src="images/exec/nafisa.jpg" alt="Nafisa Rumman" onerror="this.src='https://i.pravatar.cc/150?img=22'">
                             <h4>Nafisa Rumman</h4>
                             <div class="role">Executive Member</div>
                             <div class="batch">B.Sc. 2024-25</div>
@@ -201,25 +318,20 @@
                 <a href="#"><i class="fab fa-instagram"></i></a>
                 <a href="#"><i class="far fa-envelope"></i></a>
             </div>
-            <div class="footer-right">
-                Department of Mathematics,<br>Chittagong College
-            </div>
+            <div class="footer-right">Department of Mathematics,<br>Chittagong College</div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script src="script.js"></script>
-    
-    <!-- INLINE SCRIPT FOR DYNAMIC NOTICES -->
     <script>
+        // Notice Board Logic
         document.addEventListener('DOMContentLoaded', () => {
-            // Retrieve notices from LocalStorage
             const notices = JSON.parse(localStorage.getItem('ccmc_notices'));
             const container = document.getElementById('dynamicNotices');
             
             if (notices && notices.length > 0) {
-                container.innerHTML = ''; // Clear the fallback HTML
-                // Loop through uploaded notices and create HTML elements
+                container.innerHTML = ''; 
                 notices.forEach(notice => {
                     const li = document.createElement('li');
                     li.className = 'notice-item';
