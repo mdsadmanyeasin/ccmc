@@ -8,42 +8,87 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header -->
     <header>
         <div class="nav-container">
-            <div class="logo">
-                <span class="logo-infinity">∞</span>
-                <div>CCMC<br><span style="font-size: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 400;">Chittagong College<br>Math Club</span></div>
-            </div>
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="CCMC Logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                <span class="logo-text">CMC</span>
+            </a>
+            <div class="hamburger">☰</div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="team.html" class="active">Our Team ▾</a></li>
+                <li><a href="team.html" class="active">Our Team</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <div class="nav-right">Department of Mathematics<br>Chittagong College</div>
+            <div class="nav-right">
+                <span class="full-club-name">Chittagong College Math Club</span>
+                <span class="divider"></span>
+                <span class="dept-name">Department of Mathematics<br>Chittagong College</span>
+            </div>
         </div>
     </header>
 
-    <section class="advisory-section" style="min-height: 80vh;">
+    <section id="advisory" class="advisory-section" style="cursor: default;">
         <div class="container">
-            <div class="section-header">
-                <h2>Full Committee</h2>
-                <span>Meet the team</span>
+            <div class="section-header-dark">
+                <h2>Advisory Panel</h2>
+                <div class="line"></div>
+                <span>Guidance. Support. Vision.</span>
             </div>
-            <p style="text-align: center; padding: 50px; color: #666;">Full list of Advisory Panel and Executive Committee members will be displayed here.</p>
+            <!-- Using standard flex container -->
+            <div class="advisory-container">
+                <div class="advisory-card"><img src="images/advisory/morshed.jpg" onerror="this.src='https://i.pravatar.cc/150?img=11'"><h3>Prof. Mohammad Morshed Alam</h3><div class="role">Chief Advisor</div></div>
+                <div class="advisory-card"><img src="images/advisory/laila.jpg" onerror="this.src='https://i.pravatar.cc/150?img=5'"><h3>Laila Arjuman Banu</h3><div class="role">Associate Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/rahim.jpg" onerror="this.src='https://i.pravatar.cc/150?img=12'"><h3>Abdur Rahim</h3><div class="role">Associate Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/jesmin.jpg" onerror="this.src='https://i.pravatar.cc/150?img=9'"><h3>Jesmin Akter</h3><div class="role">Associate Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/faisal.jpg" onerror="this.src='https://i.pravatar.cc/150?img=13'"><h3>Faisal Mohammad Mainol Quader</h3><div class="role">Assistant Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/rezaur.jpg" onerror="this.src='https://i.pravatar.cc/150?img=14'"><h3>Rezaur Rahman Azad</h3><div class="role">Assistant Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/sarwar.jpg" onerror="this.src='https://i.pravatar.cc/150?img=15'"><h3>Md. Sarwar Imran</h3><div class="role">Assistant Professor</div></div>
+                <div class="advisory-card"><img src="images/advisory/rahma.jpg" onerror="this.src='https://i.pravatar.cc/150?img=8'"><h3>Md. Rahmat Ullah</h3><div class="role">Lecturer</div></div>
+                <div class="advisory-card"><img src="images/advisory/kamrul-h.jpg" onerror="this.src='https://i.pravatar.cc/150?img=4'"><h3>Mohammed Kamrul Hasan</h3><div class="role">Lecturer</div></div>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <section class="exec-section">
+        <div class="container">
+            <div class="section-header-dark">
+                <h2>Executive Committee</h2>
+                <div class="line"></div>
+                <span>Lead. Organize. Inspire.</span>
+            </div>
+            <!-- Changed carousel-track to team-grid for static display -->
+            <div class="team-grid">
+                <div class="exec-card"><img src="images/exec/rusaif.jpg" onerror="this.src='https://i.pravatar.cc/150?img=1'"><h4>Rusaif Raaz</h4><div class="role">Convener</div></div>
+                <div class="exec-card"><img src="images/exec/kamrul.jpg" onerror="this.src='https://i.pravatar.cc/150?img=3'"><h4>Mohammad Kamrul Islam</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/isteak.jpg" onerror="this.src='https://i.pravatar.cc/150?img=8'"><h4>Isteak Hasan Md Sakil</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/abu.jpg" onerror="this.src='https://i.pravatar.cc/150?img=14'"><h4>Abu Darda Nafaw</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/jannatul.jpg" onerror="this.src='https://i.pravatar.cc/150?img=5'"><h4>Jannatul Farjana Mowa</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/joynal.jpg" onerror="this.src='https://i.pravatar.cc/150?img=4'"><h4>Joynal Kabir</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/nabid.jpg" onerror="this.src='https://i.pravatar.cc/150?img=10'"><h4>Nabid Uddin</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/adil.jpg" onerror="this.src='https://i.pravatar.cc/150?img=11'"><h4>Adil Arefin</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/sadia.jpg" onerror="this.src='https://i.pravatar.cc/150?img=9'"><h4>Sadia Yeasmin Tamanna</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/israt.jpg" onerror="this.src='https://i.pravatar.cc/150?img=16'"><h4>Israt Jahan</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/mikdad.jpg" onerror="this.src='https://i.pravatar.cc/150?img=12'"><h4>Md. Mikdad Chowdhury</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/fahad.jpg" onerror="this.src='https://i.pravatar.cc/150?img=17'"><h4>Fahad Anjum</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/ali.jpg" onerror="this.src='https://i.pravatar.cc/150?img=18'"><h4>MD. ALI MUNNA</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/dilnewas.jpg" onerror="this.src='https://i.pravatar.cc/150?img=19'"><h4>Dilnewas Samiya</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/shahriar.jpg" onerror="this.src='https://i.pravatar.cc/150?img=20'"><h4>Md Shahriar Sifat</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/armanul.jpg" onerror="this.src='https://i.pravatar.cc/150?img=21'"><h4>S.M Armanul Islam</h4><div class="role">Executive Member</div></div>
+                <div class="exec-card"><img src="images/exec/nafisa.jpg" onerror="this.src='https://i.pravatar.cc/150?img=22'"><h4>Nafisa Rumman</h4><div class="role">Executive Member</div></div>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <div class="container footer-content">
-            <div class="logo">
-                <span class="logo-infinity">∞</span>
-                <div>CCMC<br><span style="font-size: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 400;">Chittagong College<br>Math Club</span></div>
-            </div>
+            <a href="index.html" class="logo" style="color: white;">
+                <img src="images/logo.png" alt="CCMC Logo" onerror="this.src='https://via.placeholder.com/60x60?text=Logo'">
+                <span class="logo-text" style="color:white;">CMC</span>
+            </a>
             <div class="social-icons">
                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-youtube"></i></a>
@@ -53,5 +98,6 @@
             <div class="footer-right">Department of Mathematics,<br>Chittagong College</div>
         </div>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>
